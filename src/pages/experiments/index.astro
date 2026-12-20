@@ -1,0 +1,115 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import EntryCard from "../../components/EntryCard.astro";
+import MainSidebar from "../../components/MainSidebar.astro";
+import { getCollection } from "astro:content";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
+import "../../styles/page.css";
+
+const posts = (await getCollection("experiments")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const allTags = ["hardware", "software"];
+---
+
+<!doctype html>
+<html lang="en">
+  <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  <body>
+    <div class="wrapper">
+      <Header />
+
+      <div class="content-flex">
+        <div class="content-main">
+          <div style="display: flex; gap: 20px;">
+        <img src="/index/circles.svg" />
+        <p>
+          Experiments is my sideblog for small tech related projects and concepts. 
+          </p>
+      </div>
+
+      <div class="spacer"></div>
+
+
+          <div class="line">
+            <h1>
+              <span class="pink">✱</span> Experiments
+            </h1>
+            <span class="faint">My sideblog for small electronics stuff</span>
+          </div>
+
+          <div class="tag-filters">
+            {allTags.map((tag) => (
+              <button class="tag-filter" data-tag={tag}>
+                {tag}
+              </button>
+            ))}
+
+            <input type="search" id="search" placeholder="search" />
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 12px;  margin-bottom: -8px; margin-top: -8px">
+            <hr style="flex-grow: 1; border: none; border-top: 1px dashed #003459; margin: 0;" />
+            <span style="white-space: nowrap;">
+              showing <span id="count">{posts.length}</span> of {posts.length}{" "}
+              experiments
+            </span>
+          </div>
+
+          {posts.map((post) => (
+            <EntryCard {...post.data} href={`/experiments/${post.id}/`} />
+          ))}
+        </div>
+
+        <MainSidebar />
+      </div>
+    </div>
+
+    <script>
+      const buttons =
+        document.querySelectorAll<HTMLButtonElement>(".tag-filter");
+      const entries = document.querySelectorAll<HTMLElement>(".entry");
+      const count = document.getElementById("count");
+      const searchBox = document.getElementById(
+        "search",
+      ) as HTMLInputElement | null;
+
+      const active = new Set<string>(); // tags switched on
+      let words: string[] = []; // typed search words, lowercased
+
+      function update() {
+        let shown = 0;
+        entries.forEach((el) => {
+          const tags = (el.dataset.tags ?? "").split(",");
+          const text = el.dataset.search ?? "";
+
+          const tagMatch = [...active].every((t) => tags.includes(t));
+          const searchMatch = words.every((w) => text.includes(w));
+
+          const match = tagMatch && searchMatch;
+          el.hidden = !match;
+          if (match) shown++;
+        });
+        if (count) count.textContent = String(shown);
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const tag = button.dataset.tag!;
+          if (active.has(tag)) active.delete(tag);
+          else active.add(tag);
+          button.classList.toggle("active", active.has(tag));
+          update();
+        });
+      });
+
+      searchBox?.addEventListener("input", () => {
+        // so AM radio -> ["am", "radio"]
+        words = searchBox.value.toLowerCase().split(/\s+/).filter(Boolean);
+        update();
+      });
+    </script>
+  </body>
+</html>

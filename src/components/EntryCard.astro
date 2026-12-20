@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  href: string;
+  thumbnail?: string;
+}
+const {title, description, date, tags, href, thumbnail} = Astro.props;
+
+const shortDate = date.toLocaleDateString('en-US', {
+  month: 'numeric', day: 'numeric', year: '2-digit',
+  timeZone: 'UTC',
+});
+
+const searchText = [title, description, ...tags].join(" ").toLowerCase();
+
+
+---
+
+<article class="entry" data-tags={tags.join(",")} data-search={searchText}>
+  <time class="entry-date" datetime={date.toISOString()}>{shortDate}</time>
+  <img src={`/thumbnails/${thumbnail}`} alt="" />
+
+  <div class="entry-body">
+    <div class="entry-content">
+      <h2 class="entry-title"><a href={href} class="entry-link">{title}</a></h2>
+      <p>{description}</p>
+    </div>
+    <div class="entry-bottom">
+      <span class="entry-tags">Tags: {tags.join(', ')}</span>
+    </div>
+  </div>
+</article>

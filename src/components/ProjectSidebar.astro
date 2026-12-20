@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  devlogs: CollectionEntry<"devlogs">[];
+}
+const { project, devlogs } = Astro.props;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "numeric", day: "numeric", year: "2-digit", timeZone: "UTC" });
+---
+
+<div class="content-side">
+  <h1>About</h1>
+  <p>{project.data.description}</p>
+  <br>
+  <img
+    src={`/thumbnails/${project.data.thumbnail}`}
+    alt=""
+    class="sidebar-img"
+  />
+
+  <div class="spacer"></div>
+  <div class="spacer"></div>
+
+  <h1>Devlogs</h1>
+  <div class="link-spacing">
+    {devlogs.map((d) => (
+      <a href={`/projects/${d.id}/`} class="side-link">
+        [{fmt(d.data.date)}] {d.data.title}
+      </a>
+    ))}
+  </div>
+
+  <div class="spacer"></div>
+  <div class="spacer"></div>
+
+  {project.data.repo && (
+    <h1>Source</h1>
+    <div class="link-spacing">
+    <a href={project.data.repo} class="side-link">🔗 Github repo</a>
+    </div>
+  )}
+
+  <div class="spacer"></div>
+  <div class="spacer"></div>
+
+  {project.data.links.length > 0 && (
+    <h1>Links</h1>
+      <div class="link-spacing">
+        {project.data.links.map((l) => (
+          <a href={l.url} class="side-link">🔗 {l.label}</a>
+        ))}
+      </div>
+  )}
+</div>

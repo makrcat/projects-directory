@@ -1,0 +1,52 @@
+---
+import { type CollectionEntry, getCollection, getEntry, render } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import ProjectSidebar from '../../components/ProjectSidebar.astro';
+import '../../styles/page.css';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('devlogs');
+  
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: post,
+	}));
+}
+
+type Props = CollectionEntry<'devlogs'>;
+
+const post = Astro.props;
+const { Content } = await render(post);
+
+const projectId = post.id.split('/')[0];
+const project = await getEntry('projects', projectId);
+if (!project) throw new Error(`No project found for devlog ${post.id}`);
+
+const devlogs = (await getCollection('devlogs'))
+	.filter((d) => d.id.startsWith(projectId + '/'))
+	.sort((a, b) =>
+		a.data.date.valueOf() - b.data.date.valueOf() ||
+		(a.data.part ?? 0) - (b.data.part ?? 0));
+
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <BaseHead title={project.data.title} description={project.data.description} />
+<body>
+  <div class="wrapper">
+    <Header />
+    <div class="content-flex">
+      <div class="content-main">
+        <h1>{post.data.title}</h1>
+
+        <div class="markdown">
+          <Content />
+        </div>
+      </div>
+      <ProjectSidebar project={project} devlogs={devlogs} />
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import EntryCard from "../components/EntryCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import MainSidebar from "../components/MainSidebar.astro";
+import { getCollection } from "astro:content";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import "../styles/page.css";
+
+import type { CollectionEntry } from "astro:content";
+
+const byNewest = (
+  a: CollectionEntry<"experiments" | "projects">,
+  b: CollectionEntry<"experiments" | "projects">,
+) => b.data.date.valueOf() - a.data.date.valueOf();
+
+const experiments = (await getCollection("experiments"))
+  .sort(byNewest)
+  .slice(0, 3);
+const projects = (await getCollection("projects"))
+  .sort(byNewest)
+  .slice(0, 2);
+const devlogs = await getCollection("devlogs");
+
+const cards = projects.map((p) => {
+  const logs = devlogs
+    .filter((d) => d.id.startsWith(p.id + "/"))
+    .sort(
+      (a, b) =>
+        a.data.date.valueOf() - b.data.date.valueOf() ||
+        (a.data.part ?? 0) - (b.data.part ?? 0),
+    );
+  return { p, count: logs.length, first: logs[0] };
+});
+
+---
+
+<!doctype html>
+<html lang="en">
+  <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  <body>
+    <div class="wrapper">
+      <Header />
+
+      <div class="content-flex">
+        <div class="content-main">
+          <div style="display: flex; gap: 20px;">
+            <img src="/index/circles-pink.svg" />
+            <p>
+              Hi! This is my directory of projects that I work on. I make a lot
+              of small projects so I formatted it this way.{" "}
+              <i>Larger projects</i> covers projects that took a while, and{" "}
+              <i>random stuff</i> is a gallery of random cool stuff.
+            </p>
+          </div>
+
+          <div class="spacer"></div>
+
+          <div class="line">
+            <h1>
+              <span class="pink">✱</span> Experiments
+            </h1>
+            <span class="faint">My sideblog for small electronics stuff</span>
+          </div>
+
+          {experiments.map((e) => (
+            <EntryCard {...e.data} href={`/experiments/${e.id}/`} />
+          ))}
+
+          <div class="wide">
+            <a class="button" href="/experiments/">
+              see all experiments &rarr;
+            </a>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="spacer"></div>
+
+          <div class="line">
+            <h1>
+              <span class="pink">#</span> Larger Projects
+            </h1>
+            <span class="faint">List of larger projects, portfolio style</span>
+          </div>
+
+          <div class="spacer"></div>
+
+          {cards.map(({ p, count }) => (
+            <ProjectCard {...p.data} id={p.id} devlogs={count || undefined} />
+          ))}
+
+          <div class="wide">
+            <a class="button-pink" href="/projects/">
+              see all projects &rarr;
+            </a>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="spacer"></div>
+        </div>
+
+        <MainSidebar />
+      </div>
+    </div>
+  </body>
+</html>

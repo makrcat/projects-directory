@@ -1,0 +1,42 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import ExperimentSidebar from '../../components/ExperimentSidebar.astro';
+import '../../styles/page.css';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('experiments');
+  console.log('experiment ids:', posts.map((p) => p.id));
+  
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: post,
+	}));
+}
+
+type Props = CollectionEntry<'experiments'>;
+
+const post = Astro.props;
+const { Content } = await render(post);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <BaseHead title={post.data.title} description={post.data.description} />
+<body>
+  <div class="wrapper">
+    <Header />
+    <div class="content-flex">
+      <div class="content-main">
+        <h1>{post.data.title}</h1>
+
+        <div class="markdown">
+        <Content />
+        </div>
+      </div>
+      <ExperimentSidebar post={post} />
+    </div>
+  </div>
+</body>
+</html>

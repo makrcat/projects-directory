@@ -1,0 +1,110 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import MainSidebar from "../../components/MainSidebar.astro";
+import { getCollection } from "astro:content";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
+import type { CollectionEntry } from "astro:content";
+import "../../styles/page.css";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const devlogs = await getCollection("devlogs");
+
+type ProjectCardData = {
+  p: CollectionEntry<"projects">;
+  count: number;
+};
+
+const cards: ProjectCardData[] = [];
+const cardsByYear = new Map<number, ProjectCardData[]>();
+
+for (const project of projects) {
+  const prefix = `${project.id}/`;
+  const matchingDevlogs = [];
+
+  for (const devlog of devlogs) {
+    const matchesProject = devlog.id.startsWith(prefix);
+    if (matchesProject) {
+      matchingDevlogs.push(devlog);
+    }
+  }
+
+  const card = {
+    p: project, // project entry from the collection
+    count: matchingDevlogs.length, // devlogs in project
+  };
+
+  cards.push(card);
+  // list of project url : devlog object, devlog, devlog
+}
+
+for (const card of cards) {
+  const projectDate = card.p.data.date;
+  const year = projectDate.getUTCFullYear();
+
+  // add it
+  if (!cardsByYear.has(year)) {
+    cardsByYear.set(year, []);
+  }
+
+  const cardsForThisYear = cardsByYear.get(year)!;
+  // it has to because we just added it
+  cardsForThisYear.push(card);
+}
+
+console.log(Array.from(cardsByYear));
+const yearGroups = Array.from(cardsByYear);
+---
+
+<!doctype html>
+<html lang="en">
+  <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  <body>
+    <div class="wrapper">
+      <Header />
+
+      <div class="content-flex">
+        <div class="content-main">
+          <div style="display: flex; gap: 20px;">
+            <img src="/index/circles-pink.svg" />
+            <p>
+              This is the larger projects page, for some larger projects that took a while to make. I included some really old projects for sentimentality (^_^)
+            </p>
+          </div>
+
+          <div class="spacer"></div>
+
+          <div class="line">
+            <h1>
+              <span class="pink">#</span> Projects
+            </h1>
+            <span class="faint">List of larger projects, portfolio style</span>
+          </div>
+
+          <div style="height: 10px;"></div>
+
+          {yearGroups.map(([year, cardsInYear]) => (
+            <section class="year-group">
+              <h2 class="year-label">{year}</h2>
+
+              <div class="year-cards">
+                {cardsInYear.map(({ p, count }) => (
+                  <ProjectCard
+                    {...p.data}
+                    id={p.id}
+                    devlogs={count || undefined}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <MainSidebar />
+      </div>
+    </div>
+  </body>
+</html>

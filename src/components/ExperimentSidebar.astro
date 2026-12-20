@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"experiments">;
+}
+const { post } = Astro.props;
+---
+
+<div class="content-side">
+  <h1>Description</h1>
+  <p>{post.data.description}</p>
+  <br />
+  <img
+    src={`/thumbnails/${post.data.thumbnail}`}
+    alt=""
+    class="sidebar-img"
+  />
+  <br />
+  <div class="link-spacing">
+    <i>
+      Tags:{" "}
+      {post.data.tags.map((tag, index) => (
+        <span>
+          {tag}
+          {index < post.data.tags.length - 1 ? ", " : ""}
+        </span>
+      ))}
+    </i>
+  </div>
+</div>
