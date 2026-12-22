@@ -4,6 +4,8 @@ date: 2026-12-20
 part: 1
 ---
 
+# Spammybot
+
 Spammybot was built in the summer of 2021, in one long file with 800 lines of code and 20 different commands. So much for modular programming.
 
 Spammybot, from approximately 7th grade, was probably my first major project in programming. I basically used it to pick up programming, since I'd "quit" some 3 years beforehand. The code is a little weird; I didn't know about pointers very well (where, if you have a = ["cats"] and b = a, b isn't an independent copy of ["cats"], but is the same list as a), so there's some funny duplicating-overwriting going on in there.
