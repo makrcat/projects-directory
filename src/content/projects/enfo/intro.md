@@ -154,7 +154,7 @@ The first, arguably, is less important. I've materialized it, and I'll probably 
 
 The second thing is the process.
 
-The process about less of the whole thing, and more about everything in the moment -- the pieces and steps. What's the point? Well, my LED turned on! It's blinking! Trying to think of the whole process makes it blurry, and it really is the individual small goals that are exciting. Every moment of anticipation has a certain excitement to it, and then you get closer and closer to the goal.
+The process about less of the whole thing, and more about everything in the moment -- the pieces and steps. "What's the point of it all?" Well, my LED turned on! It's blinking! Trying to think of the whole process makes it blurry, so, it really is the individual small goals that keep you there. Every moment of anticipation has a certain excitement to it, and then you get closer and closer to the goal.
 
 It really depends on your individual reaction to things, after all, but it's the same kind of thing as when you go rock climbing or something. Reaching the top is a cool flex, but...
 
