@@ -23,6 +23,14 @@
   color: goldenrod;
 }
 
+.markdown img:not(figure img) {
+  display: block;
+  margin-inline: auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+
 .markdown p {
   line-height: 150%;
   margin: 10px 0;
