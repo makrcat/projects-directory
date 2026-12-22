@@ -29,7 +29,7 @@ To my dismay, the red-white-black one had a <em>terrible</em> refresh rate, like
 <figure>
 <img src="/blog/ENFO/E-ink.png" alt="the red/black/white e-ink" width="300px"
 style="filter: brightness(110%) contrast(120%)">
-<figcaption> The original idea. </figcaption>
+<figcaption> The original idea was on here. Demo code credits: <a href="https://github.com/blurPP/ssd1681_epaper_driver_micropython" target="_blank">here</a></figcaption>
 </figure>
 
 But the thing is, my whole design philosophy kind of changed. I had been testing on a small OLED, and it was really fun to swap between panels and watch the BMP280 warm up and react to getting waved around. (Yeah I bought the wrong one, sorry).
