@@ -39,7 +39,7 @@ const fmt = (d: Date) =>
   {project.data.repo && (
     <h1>Source</h1>
     <div class="link-spacing">
-    <a href={project.data.repo} class="side-link">🔗 Github repo</a>
+    <a target="_blank" rel="noopener noreferrer" href={project.data.repo} class="side-link">🔗 Github repo</a>
     </div>
   )}
 
@@ -50,7 +50,7 @@ const fmt = (d: Date) =>
     <h1>Links</h1>
       <div class="link-spacing">
         {project.data.links.map((l) => (
-          <a href={l.url} class="side-link">🔗 {l.label}</a>
+          <a target="_blank" rel="noopener noreferrer" href={l.url} class="side-link">🔗 {l.label}</a>
         ))}
       </div>
   )}

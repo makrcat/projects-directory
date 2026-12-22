@@ -6,13 +6,13 @@ part: 1
 
 # The EN.FO module
 
-The environment information module, for your environment information needs with probably-good-enough-accuracy?
+The environment information module, for your environment information needs with probably-good-enough accuracy?
 
 ![The ENFO module.](/blog/ENFO/ENFOdithered.gif)
 
 I made this gadget so that I could get measurements from the environment during hiking trips, where there's no wi-fi. It was also just made as like, my first soldering+code microelectronics project.
 
-It's a ESP32 and a screen, and some readings from a sensor. Can't be too bad, right?
+It's an ESP32 and a screen, and some readings from a sensor. Can't be too bad, right?
 
 # The inspiration and original idea
 
