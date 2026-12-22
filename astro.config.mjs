@@ -4,7 +4,6 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import remarkBreaks from 'remark-breaks';
-import remarkFigures from './src/plugins/remark-figures.mjs';
 
 // https://astro.build/config
 export default defineConfig({
