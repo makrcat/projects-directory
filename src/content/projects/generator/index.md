@@ -1,6 +1,6 @@
 ---
 title: Generator
-description: Terribly screwed generator that took 4 versions to get working due to my negligence. Can charge my phone, at least.
+description: Terribly screwed generator. If you spin it for 8 minutes you can get a 1% charge!
 date: 2026-10-1
 thumbnail: pink.png
 links:
