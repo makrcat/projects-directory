@@ -8,7 +8,7 @@ part: 1
 
 The environment information module, for your environment information needs with probably-good-enough accuracy?
 
-![The ENFO module.](/blog/ENFO/ENFOdithered.gif)
+<img src="/blog/ENFO/ENFO.gif" width="600px">
 
 I made this gadget so that I could get measurements from the environment during hiking trips, where there's no wi-fi. It was also just made as like, my first soldering+code microelectronics project.
 
@@ -163,8 +163,6 @@ It's all in the wrist.
 ...
 
 Thank you for reading!!
- 
-
 
 
 
