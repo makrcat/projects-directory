@@ -3,7 +3,9 @@
 import { getCollection } from "astro:content";
 
 const projects = await getCollection("projects");
-projects.sort((first, second) => second.data.date.valueOf() - first.data.date.valueOf());
+projects.sort(
+  (first, second) => second.data.date.valueOf() - first.data.date.valueOf(),
+);
 const devlogs = await getCollection("devlogs");
 
 const items = [];
@@ -15,7 +17,7 @@ for (const project of projects) {
     }
   }
 
-    // Link to the project's intro page if it has devlogs, otherwise the projects page
+  // Link to the project's intro page if it has devlogs, otherwise the projects page
   let link = "/projects";
   if (hasDevlogs) {
     link = `/projects/${project.id}/intro`;
@@ -44,20 +46,29 @@ for (const project of projects) {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&display=swap"
     />
-    <!-- links open in the whole window, not inside the little iframe -->
+
     <base target="_top" />
   </head>
   <body>
     {items.map((item) => (
       <article>
-        <h1>
-          {item.link ? <a href={item.link}>{item.data.title}</a> : item.data.title}
-        </h1>
-        <time datetime={item.data.date.toISOString().slice(0, 10)}>{item.shortDate}</time>
         <div class="row">
-          {item.data.thumbnail && <img src={`/thumbnails/${item.data.thumbnail}`} alt="" />}
+          {item.data.thumbnail && (
+            <img src={`/thumbnails/${item.data.thumbnail}`} alt="" />
+          )}
           <div class="text">
-            <p>{item.data.description}</p>
+            <h1>
+              {item.link ? (
+                <a href={item.link}>{item.data.title}</a>
+              ) : (
+                item.data.title
+              )}
+            </h1>
+            <time datetime={item.data.date.toISOString().slice(0, 10)}>
+              {item.shortDate}
+            </time>
+            <br><br>
+            <p class="description">{item.data.description}</p>
           </div>
         </div>
       </article>
@@ -66,8 +77,7 @@ for (const project of projects) {
 </html>
 
 <style is:global>
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap');
+  @import url("https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap");
 
   body {
     margin: 0;
@@ -98,19 +108,16 @@ for (const project of projects) {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    margin-top: 6px;
-  }
-
-  img {
-    width: 84px;
-    height: 82px;
-    object-fit: cover;
-    flex-shrink: 0;
   }
 
   .text {
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    margin: 6px 0 0;
     overflow-wrap: anywhere;
   }
 
