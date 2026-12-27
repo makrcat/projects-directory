@@ -1,0 +1,146 @@
+---
+// Small page meant to be shown inside an iframe about 200px wide.
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+projects.sort((first, second) => second.data.date.valueOf() - first.data.date.valueOf());
+const devlogs = await getCollection("devlogs");
+
+const items = [];
+for (const project of projects) {
+  let hasDevlogs = false;
+  for (const devlog of devlogs) {
+    if (devlog.id.startsWith(project.id + "/")) {
+      hasDevlogs = true;
+    }
+  }
+
+  // Link to the project page if there is one, otherwise the live site, otherwise the code
+  let link = project.data.outlink ?? project.data.repo;
+  if (hasDevlogs) {
+    link = `/projects/${project.id}/intro`;
+  }
+
+  const shortDate = project.data.date.toLocaleDateString("en-US", {
+    month: "numeric",
+    day: "numeric",
+    year: "2-digit",
+    timeZone: "UTC",
+  });
+  items.push({ data: project.data, link: link, shortDate: shortDate });
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>latest updates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,700&display=swap"
+    />
+    <!-- links open in the whole window, not inside the little iframe -->
+    <base target="_top" />
+  </head>
+  <body>
+    {items.map((item) => (
+      <article>
+        <h1>
+          {item.link ? <a href={item.link}>{item.data.title}</a> : item.data.title}
+        </h1>
+        <time datetime={item.data.date.toISOString().slice(0, 10)}>{item.shortDate}</time>
+        {" "}
+        <span class="days-ago"></span>
+        <div class="row">
+          {item.data.thumbnail && <img src={`/thumbnails/${item.data.thumbnail}`} alt="" />}
+          <div class="text">
+            <p>{item.data.description}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+
+    <script>
+      // Worked out in the browser so it stays correct without rebuilding the site
+      const millisecondsPerDay = 1000 * 60 * 60 * 24;
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const articles = document.querySelectorAll("article");
+      for (const article of articles) {
+        const time = article.querySelector("time");
+        const label = article.querySelector(".days-ago");
+        if (!time || !label) {
+          continue;
+        }
+
+        const posted = Date.parse(time.dateTime);
+        const days = Math.round((today - posted) / millisecondsPerDay);
+
+        if (days === 0) {
+          label.textContent = "[today]";
+        } else if (days === 1) {
+          label.textContent = "[1 day ago]";
+        } else if (days > 1) {
+          label.textContent = "[" + days + " days ago]";
+        }
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    padding: 6px 4px;
+    background: white;
+    color: black;
+    font-family: "Roboto Flex", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  article {
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  img {
+    width: 84px;
+    height: 82px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .text p {
+    margin: 0 0 6px;
+  }
+</style>

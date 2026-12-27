@@ -1,0 +1,63 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  date: Date;
+  outlink?: string;
+  repo?: string;
+  thumbnail?: string;
+  devlogs?: number;
+}
+const { id, title, description, date, outlink, thumbnail, repo, devlogs } =
+  Astro.props;
+
+const month = date.toLocaleDateString("en-US", {
+  month: "long",
+  timeZone: "UTC",
+});
+const year = date.getUTCFullYear();
+
+const hasDevlogs = (devlogs ?? 0) > 0;
+---
+
+<article class="project">
+  {thumbnail && <img src=`/thumbnails/${thumbnail}` alt="" class="project-thumbnail"/>}
+  <div class="project-content">
+    <h1>
+      {outlink ? (
+        <a href={outlink} target="_blank" rel="noopener noreferrer">
+          {title}
+        </a>
+      ) : (
+        title
+      )}
+    </h1>
+
+    <p>{description}</p>
+
+    <div class="bottom">
+      {hasDevlogs && <span class="devlogs">{devlogs} devlogs</span>}
+      <div></div>
+
+      <div style="display: flex; gap: 10px; align-items: flex-end">
+        {repo && 
+          <a href={repo} target="_blank" rel="noopener noreferrer">
+            github
+          </a>
+        }
+
+        {hasDevlogs && 
+        <a href={`/projects/${id}/intro`}>project page →</a>
+        }
+      </div>
+
+    </div>
+  </div>
+
+  <span class="date">
+    {month}
+    <br />
+    {year}
+  </span>
+</article>
