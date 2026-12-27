@@ -6,10 +6,12 @@ const projects = await getCollection("projects");
 projects.sort(
   (first, second) => second.data.date.valueOf() - first.data.date.valueOf(),
 );
+const latestProjects = projects.slice(0, 5);
+
 const devlogs = await getCollection("devlogs");
 
 const items = [];
-for (const project of projects) {
+for (const project of latestProjects) {
   let hasDevlogs = false;
   for (const devlog of devlogs) {
     if (devlog.id.startsWith(project.id + "/")) {
@@ -52,25 +54,20 @@ for (const project of projects) {
   <body>
     {items.map((item) => (
       <article>
-        <div class="row">
-          {item.data.thumbnail && (
-            <img src={`/thumbnails/${item.data.thumbnail}`} alt="" width="100px"/>
+        {item.data.thumbnail && (
+          <img src={`/thumbnails/${item.data.thumbnail}`} alt="" />
+        )}
+        <h1>
+          {item.link ? (
+            <a href={item.link}>{item.data.title}</a>
+          ) : (
+            item.data.title
           )}
-          <div class="text">
-            <h1>
-              {item.link ? (
-                <a href={item.link}>{item.data.title}</a>
-              ) : (
-                item.data.title
-              )}
-            </h1>
-            <time datetime={item.data.date.toISOString().slice(0, 10)}>
-              {item.shortDate}
-            </time>
-            <br><br>
-            <p class="description">{item.data.description}</p>
-          </div>
-        </div>
+        </h1>
+        <time datetime={item.data.date.toISOString().slice(0, 10)}>
+          {item.shortDate}
+        </time>
+        <p class="description">{item.data.description}</p>
       </article>
     ))}
   </body>
@@ -104,24 +101,21 @@ for (const project of projects) {
     color: inherit;
   }
 
-  .row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+  article {
+    display: flow-root; /* keeps each floated image inside its own entry */
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
   }
 
-  .text {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
+  img {
+    float: left;
+    width: 100px;
+    height: 82px;
+    object-fit: cover;
+    margin: 0 8px 4px 0;
   }
 
   .description {
-    margin: 6px 0 0;
-    overflow-wrap: anywhere;
-  }
-
-  .text p {
-    margin: 0 0 6px;
+    margin: 12px 0 0;
   }
 </style>
