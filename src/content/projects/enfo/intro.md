@@ -137,7 +137,9 @@ I'm also using <span class="goldenrod">heat-inset brass melts</span> that melt i
 
 # Conclusion
 
-I'm still waiting for the resin cover to get printed for the casing, but that's pretty much it. It's not particularly the most useful thing ever, but it was fun!
+I'm still waiting for the resin cover to get printed for the casing, but that's pretty much it.
+
+It's not particularly the most useful thing ever, but it was fun!
 
 I learned about:
 - more coding structure
