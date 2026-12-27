@@ -15,8 +15,8 @@ for (const project of projects) {
     }
   }
 
-  // Link to the project page if there is one, otherwise the live site, otherwise the code
-  let link = project.data.outlink ?? project.data.repo;
+    // Link to the project's intro page if it has devlogs, otherwise the projects page
+  let link = "/projects";
   if (hasDevlogs) {
     link = `/projects/${project.id}/intro`;
   }
@@ -54,8 +54,6 @@ for (const project of projects) {
           {item.link ? <a href={item.link}>{item.data.title}</a> : item.data.title}
         </h1>
         <time datetime={item.data.date.toISOString().slice(0, 10)}>{item.shortDate}</time>
-        {" "}
-        <span class="days-ago"></span>
         <div class="row">
           {item.data.thumbnail && <img src={`/thumbnails/${item.data.thumbnail}`} alt="" />}
           <div class="text">
@@ -64,44 +62,20 @@ for (const project of projects) {
         </div>
       </article>
     ))}
-
-    <script>
-      // Worked out in the browser so it stays correct without rebuilding the site
-      const millisecondsPerDay = 1000 * 60 * 60 * 24;
-      const now = new Date();
-      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const articles = document.querySelectorAll("article");
-      for (const article of articles) {
-        const time = article.querySelector("time");
-        const label = article.querySelector(".days-ago");
-        if (!time || !label) {
-          continue;
-        }
-
-        const posted = Date.parse(time.dateTime);
-        const days = Math.round((today - posted) / millisecondsPerDay);
-
-        if (days === 0) {
-          label.textContent = "[today]";
-        } else if (days === 1) {
-          label.textContent = "[1 day ago]";
-        } else if (days > 1) {
-          label.textContent = "[" + days + " days ago]";
-        }
-      }
-    </script>
   </body>
 </html>
 
 <style is:global>
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap');
+
   body {
     margin: 0;
     padding: 6px 4px;
     background: white;
     color: black;
     font-family: "Roboto Flex", Arial, sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.2;
   }
 
@@ -111,7 +85,7 @@ for (const project of projects) {
 
   h1 {
     margin: 0;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: underline;
   }
